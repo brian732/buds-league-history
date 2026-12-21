@@ -8,13 +8,13 @@ Uses the original league site's design and features: standings, trophies, all-ti
 
 ## Verified coverage and ownership
 
-The ESPN archive covers 2021–2026 through Week 8 of 2026. Every team's seasonal W/L/T, points for and points against reconciles with completed ESPN matchup results: **365 regular-season games** and **20 championship-bracket playoff series**. Multiweek playoff series count once. Consolation games are excluded from playoff records.
+The ESPN archive covers 2021–2026 through Week 13 of 2026. Every team's seasonal W/L/T, points for and points against reconciles with completed ESPN matchup results: **390 regular-season games** and **20 championship-bracket playoff series**. Multiweek playoff series count once. Consolation games are excluded from playoff records.
 
 Tom Ribaudo owned team 2 in 2021, and Jacob Lavigne took over in 2022. The user confirmed Tom should be excluded from visible history, owner profiles and head-to-head results. Other owners' games against him remain in their overall records. As a result:
 
-- Jacob has **60** regular-season games (2022–2025: 52; 2026: 8).
-- The other nine listed owners have **73** regular-season games (2021–2025: 65; 2026: 8).
-- Head-to-head history contains **352** regular-season games between listed owners; the 13 games involving the excluded owner are omitted on both sides.
+- Jacob has **65** regular-season games (2022–2025: 52; 2026: 13).
+- The other nine listed owners have **78** regular-season games (2021–2025: 65; 2026: 13).
+- Head-to-head history contains **377** regular-season games between listed owners; the 13 games involving the excluded owner are omitted on both sides.
 - The 2021 season table shows only listed owners, while retaining their complete regular-season records.
 
 The ownership policy is explicit in `scripts/ownership-policy.json`; do not transfer the excluded owner's games to Jacob or change the policy based on reused team IDs. No account aliases are inferred from team names.
@@ -39,7 +39,7 @@ Edit `data/league.json` on GitHub directly if preferred. Committing changes trig
 
 ## Checks
 
-- `node scripts/test-history.cjs`: 365 overall games, 352 head-to-head games, 20 playoff series, ownership exclusions, season/competition filters, points, GP counts and zero-title rows.
+- `node scripts/test-history.cjs`: 390 overall games, 377 head-to-head games, 20 playoff series, ownership exclusions, season/competition filters, points, GP counts and zero-title rows.
 - `node scripts/test-customization.cjs`: edit validation, shared images, Unicode, protected records, conflicts, token clearing and mocked GitHub publication.
 - `python3 -m http.server 8767 --bind 127.0.0.1`: local preview; open http://127.0.0.1:8767/.
 

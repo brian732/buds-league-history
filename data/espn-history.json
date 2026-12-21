@@ -1,6 +1,6 @@
 {
   "leagueId": "436050287",
-  "updatedAt": "2026-11-08T03:58:27.874792+00:00",
+  "updatedAt": "2026-12-21T15:56:02.254372+00:00",
   "seasons": [
     {
       "year": 2021,
@@ -4000,7 +4000,7 @@
     {
       "year": 2026,
       "regularWeeks": 13,
-      "completedPeriods": 8,
+      "completedPeriods": 13,
       "teams": [
         {
           "teamId": 1,
@@ -4008,13 +4008,13 @@
           "ownerId": "{AECFBDBD-6592-478C-B314-96242323E063}",
           "ownerName": "Jerry Markatos",
           "canonicalTeam": "VECTORRR",
-          "w": 2,
-          "l": 6,
+          "w": 3,
+          "l": 10,
           "t": 0,
-          "pf": 923.88,
-          "pa": 989.84,
-          "finalRank": 0,
-          "playoffSeed": 9
+          "pf": 1548.26,
+          "pa": 1684.74,
+          "finalRank": 10,
+          "playoffSeed": 10
         },
         {
           "teamId": 2,
@@ -4022,12 +4022,12 @@
           "ownerId": "{926A17CF-54A5-4113-AA17-CF54A5D113CB}",
           "ownerName": "Jacob lavigne",
           "canonicalTeam": "SheGibb'nOnMyDigg",
-          "w": 6,
-          "l": 2,
+          "w": 10,
+          "l": 3,
           "t": 0,
-          "pf": 1131.02,
-          "pa": 915.88,
-          "finalRank": 0,
+          "pf": 1852.88,
+          "pa": 1443.14,
+          "finalRank": 1,
           "playoffSeed": 1
         },
         {
@@ -4036,13 +4036,13 @@
           "ownerId": "{9424940F-6CFD-4E01-A494-0F6CFDBE01D7}",
           "ownerName": "Danny Pedretti",
           "canonicalTeam": "Fat Bastard",
-          "w": 5,
-          "l": 3,
+          "w": 8,
+          "l": 5,
           "t": 0,
-          "pf": 1030.22,
-          "pa": 956.3,
-          "finalRank": 0,
-          "playoffSeed": 3
+          "pf": 1702.74,
+          "pa": 1523.12,
+          "finalRank": 2,
+          "playoffSeed": 2
         },
         {
           "teamId": 4,
@@ -4050,13 +4050,13 @@
           "ownerId": "{EC97752B-46D5-459D-BC28-2DF7AA5D6C6E}",
           "ownerName": "Matt Lifshitz",
           "canonicalTeam": "The Skatteboobs",
-          "w": 6,
-          "l": 2,
+          "w": 7,
+          "l": 6,
           "t": 0,
-          "pf": 984.06,
-          "pa": 920.92,
-          "finalRank": 0,
-          "playoffSeed": 2
+          "pf": 1565.38,
+          "pa": 1572.22,
+          "finalRank": 4,
+          "playoffSeed": 4
         },
         {
           "teamId": 5,
@@ -4064,13 +4064,13 @@
           "ownerId": "{EB39C39D-59CD-4334-B9C3-9D59CDE33465}",
           "ownerName": "Brian Pedretti",
           "canonicalTeam": "Team Soosh Young LA",
-          "w": 3,
-          "l": 5,
+          "w": 6,
+          "l": 7,
           "t": 0,
-          "pf": 936.56,
-          "pa": 1029.78,
-          "finalRank": 0,
-          "playoffSeed": 8
+          "pf": 1564.04,
+          "pa": 1639.8,
+          "finalRank": 6,
+          "playoffSeed": 6
         },
         {
           "teamId": 6,
@@ -4078,13 +4078,13 @@
           "ownerId": "{550DCB7F-3477-4A48-A5C1-6E3322E9B6A4}",
           "ownerName": "Lucas Teuber",
           "canonicalTeam": "Chouchaaaaa",
-          "w": 5,
-          "l": 3,
+          "w": 7,
+          "l": 6,
           "t": 0,
-          "pf": 1001.1,
-          "pa": 961.3,
-          "finalRank": 0,
-          "playoffSeed": 4
+          "pf": 1592.38,
+          "pa": 1584.24,
+          "finalRank": 3,
+          "playoffSeed": 3
         },
         {
           "teamId": 7,
@@ -4092,12 +4092,12 @@
           "ownerId": "{138B1A7D-822F-475A-B03F-197567248F5F}",
           "ownerName": "Aidan Finn",
           "canonicalTeam": "Team Name",
-          "w": 5,
-          "l": 3,
+          "w": 7,
+          "l": 6,
           "t": 0,
-          "pf": 951.3,
-          "pa": 961.9,
-          "finalRank": 0,
+          "pf": 1464.08,
+          "pa": 1580.4,
+          "finalRank": 5,
           "playoffSeed": 5
         },
         {
@@ -4106,12 +4106,12 @@
           "ownerId": "{2453A18E-B9D4-4F9E-BE46-735E7EA3BCE7}",
           "ownerName": "Thomas Hoban",
           "canonicalTeam": "CeeDeez Nuts",
-          "w": 3,
-          "l": 5,
+          "w": 6,
+          "l": 7,
           "t": 0,
-          "pf": 949.16,
-          "pa": 931.44,
-          "finalRank": 0,
+          "pf": 1541.74,
+          "pa": 1495.92,
+          "finalRank": 7,
           "playoffSeed": 7
         },
         {
@@ -4120,13 +4120,13 @@
           "ownerId": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
           "ownerName": "Mark Vitti",
           "canonicalTeam": "Team Ass",
-          "w": 1,
-          "l": 7,
+          "w": 5,
+          "l": 8,
           "t": 0,
-          "pf": 844.68,
-          "pa": 1036.24,
-          "finalRank": 0,
-          "playoffSeed": 10
+          "pf": 1477.1,
+          "pa": 1621.78,
+          "finalRank": 9,
+          "playoffSeed": 9
         },
         {
           "teamId": 10,
@@ -4134,13 +4134,13 @@
           "ownerId": "{8E8CEA4F-CA85-4B32-9240-A31AFBD4F275}",
           "ownerName": "David Lee",
           "canonicalTeam": "THE Clamp God",
-          "w": 4,
-          "l": 4,
+          "w": 6,
+          "l": 7,
           "t": 0,
-          "pf": 887.66,
-          "pa": 936.04,
-          "finalRank": 0,
-          "playoffSeed": 6
+          "pf": 1436.34,
+          "pa": 1599.58,
+          "finalRank": 8,
+          "playoffSeed": 8
         }
       ],
       "games": [
@@ -4543,6 +4543,256 @@
           "ap": 10108,
           "winner": "{EC97752B-46D5-459D-BC28-2DF7AA5D6C6E}",
           "winnerSide": "HOME"
+        },
+        {
+          "id": 41,
+          "week": 9,
+          "homeTeamId": 1,
+          "awayTeamId": 10,
+          "hp": 13756,
+          "ap": 14024,
+          "winner": "{8E8CEA4F-CA85-4B32-9240-A31AFBD4F275}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 42,
+          "week": 9,
+          "homeTeamId": 3,
+          "awayTeamId": 9,
+          "hp": 11798,
+          "ap": 12106,
+          "winner": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 43,
+          "week": 9,
+          "homeTeamId": 6,
+          "awayTeamId": 4,
+          "hp": 12960,
+          "ap": 11688,
+          "winner": "{550DCB7F-3477-4A48-A5C1-6E3322E9B6A4}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 44,
+          "week": 9,
+          "homeTeamId": 7,
+          "awayTeamId": 5,
+          "hp": 8430,
+          "ap": 14156,
+          "winner": "{EB39C39D-59CD-4334-B9C3-9D59CDE33465}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 45,
+          "week": 9,
+          "homeTeamId": 2,
+          "awayTeamId": 8,
+          "hp": 11084,
+          "ap": 10548,
+          "winner": "{926A17CF-54A5-4113-AA17-CF54A5D113CB}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 46,
+          "week": 10,
+          "homeTeamId": 3,
+          "awayTeamId": 6,
+          "hp": 15432,
+          "ap": 13322,
+          "winner": "{9424940F-6CFD-4E01-A494-0F6CFDBE01D7}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 47,
+          "week": 10,
+          "homeTeamId": 7,
+          "awayTeamId": 1,
+          "hp": 10006,
+          "ap": 15866,
+          "winner": "{AECFBDBD-6592-478C-B314-96242323E063}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 48,
+          "week": 10,
+          "homeTeamId": 10,
+          "awayTeamId": 2,
+          "hp": 11326,
+          "ap": 18632,
+          "winner": "{926A17CF-54A5-4113-AA17-CF54A5D113CB}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 49,
+          "week": 10,
+          "homeTeamId": 5,
+          "awayTeamId": 9,
+          "hp": 9854,
+          "ap": 15934,
+          "winner": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 50,
+          "week": 10,
+          "homeTeamId": 4,
+          "awayTeamId": 8,
+          "hp": 13706,
+          "ap": 13918,
+          "winner": "{2453A18E-B9D4-4F9E-BE46-735E7EA3BCE7}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 51,
+          "week": 11,
+          "homeTeamId": 7,
+          "awayTeamId": 2,
+          "hp": 12400,
+          "ap": 11334,
+          "winner": "{138B1A7D-822F-475A-B03F-197567248F5F}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 52,
+          "week": 11,
+          "homeTeamId": 3,
+          "awayTeamId": 5,
+          "hp": 14756,
+          "ap": 11956,
+          "winner": "{9424940F-6CFD-4E01-A494-0F6CFDBE01D7}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 53,
+          "week": 11,
+          "homeTeamId": 8,
+          "awayTeamId": 6,
+          "hp": 12294,
+          "ap": 10840,
+          "winner": "{2453A18E-B9D4-4F9E-BE46-735E7EA3BCE7}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 54,
+          "week": 11,
+          "homeTeamId": 1,
+          "awayTeamId": 9,
+          "hp": 12986,
+          "ap": 14566,
+          "winner": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 55,
+          "week": 11,
+          "homeTeamId": 4,
+          "awayTeamId": 10,
+          "hp": 8836,
+          "ap": 10820,
+          "winner": "{8E8CEA4F-CA85-4B32-9240-A31AFBD4F275}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 56,
+          "week": 12,
+          "homeTeamId": 5,
+          "awayTeamId": 8,
+          "hp": 12394,
+          "ap": 11132,
+          "winner": "{EB39C39D-59CD-4334-B9C3-9D59CDE33465}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 57,
+          "week": 12,
+          "homeTeamId": 9,
+          "awayTeamId": 7,
+          "hp": 11734,
+          "ap": 10224,
+          "winner": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 58,
+          "week": 12,
+          "homeTeamId": 2,
+          "awayTeamId": 4,
+          "hp": 18530,
+          "ap": 10210,
+          "winner": "{926A17CF-54A5-4113-AA17-CF54A5D113CB}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 59,
+          "week": 12,
+          "homeTeamId": 1,
+          "awayTeamId": 3,
+          "hp": 9080,
+          "ap": 16506,
+          "winner": "{9424940F-6CFD-4E01-A494-0F6CFDBE01D7}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 60,
+          "week": 12,
+          "homeTeamId": 6,
+          "awayTeamId": 10,
+          "hp": 13764,
+          "ap": 10274,
+          "winner": "{550DCB7F-3477-4A48-A5C1-6E3322E9B6A4}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 61,
+          "week": 13,
+          "homeTeamId": 9,
+          "awayTeamId": 4,
+          "hp": 8902,
+          "ap": 13692,
+          "winner": "{EC97752B-46D5-459D-BC28-2DF7AA5D6C6E}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 62,
+          "week": 13,
+          "homeTeamId": 5,
+          "awayTeamId": 1,
+          "hp": 14388,
+          "ap": 10750,
+          "winner": "{EB39C39D-59CD-4334-B9C3-9D59CDE33465}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 63,
+          "week": 13,
+          "homeTeamId": 10,
+          "awayTeamId": 8,
+          "hp": 8424,
+          "ap": 11366,
+          "winner": "{2453A18E-B9D4-4F9E-BE46-735E7EA3BCE7}",
+          "winnerSide": "AWAY"
+        },
+        {
+          "id": 64,
+          "week": 13,
+          "homeTeamId": 7,
+          "awayTeamId": 3,
+          "hp": 10218,
+          "ap": 8760,
+          "winner": "{138B1A7D-822F-475A-B03F-197567248F5F}",
+          "winnerSide": "HOME"
+        },
+        {
+          "id": 65,
+          "week": 13,
+          "homeTeamId": 6,
+          "awayTeamId": 2,
+          "hp": 8242,
+          "ap": 12606,
+          "winner": "{926A17CF-54A5-4113-AA17-CF54A5D113CB}",
+          "winnerSide": "AWAY"
         }
       ]
     }
