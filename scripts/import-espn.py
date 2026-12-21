@@ -61,8 +61,11 @@ for raw in raws:
  s=dict(year=year,platform='ESPN',espnLeagueId='436050287',inProgress=not complete,verified=True,playoffTeams=qualify,standings=standing,awards=[],recap='')
  if complete:
   for rank,key in [(1,'champion'),(2,'runnerUp'),(3,'third'),(4,'fourth'),(len(teams),'dfl')]:s[key]=next(t['canonicalTeam'] for t in teams if t['finalRank']==rank)
-  s['playoffOwners']=[t['ownerId'] for t in teams if t['playoffSeed']<=qualify]
   assert len([g for g in playoffs if g['year']==year])==4,(year,'bracket series count')
+ if completed==reg and raw['status']['currentMatchupPeriod']>reg:
+  seeded=[t for t in teams if t['playoffSeed'] and 0<t['playoffSeed']<=qualify]
+  assert len(seeded)==qualify,(year,'incomplete playoff field')
+  s['playoffOwners']=[t['ownerId'] for t in sorted(seeded,key=lambda t:t['playoffSeed']) if t['ownerId']]
  seasons.append(s);archives.append(dict(year=year,regularWeeks=reg,completedPeriods=completed,teams=teams,games=games))
  print(f'{year}: {len(games)} regular games, {completed} completed periods, all {len(teams)} W/L/T and PF/PA reconciled')
 latest=raws[-1];sett=latest['settings'];now=datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -71,6 +74,8 @@ for id,o in owners.items():
  for k in ['bio','displayTeam','photo','color','school','hobbies','knownFor']:
   if k in oldowners.get(id,{}):o[k]=oldowners[id][k]
 for s in seasons:
+ if 'playoffOwners' not in s and oldseasons.get(s['year'],{}).get('playoffOwners'):
+  s['playoffOwners']=oldseasons[s['year']]['playoffOwners']
  for k in ['recap','awards','meeting','ruleChanges','notableEvents']:
   if k in oldseasons.get(s['year'],{}):s[k]=oldseasons[s['year']][k]
 league=old['league'];league.update(name=sett['name'],established=min(s['year']for s in seasons),tagline='Every season. Every rivalry.',introduction=f"The complete record of {sett['name']}: six seasons of fantasy football, championship runs, and head-to-head rivalries.",structure=f"{len(latest['teams'])}-team redraft · Full PPR · 4 playoff teams",platform='ESPN Fantasy Football')
