@@ -9,7 +9,7 @@ function filteredGames() {
   return games.filter(g => selectedYear(g.year));
 }
 async function loadPlayoffHistory() {
-  try { PLAYOFF_GAMES = (await getJSON('data/playoffs.json')).games; }
+  try { PLAYOFF_GAMES = (await getJSON('data/playoffs.json')).games.filter(g => g.stage === 'Semifinal' || g.stage === 'Championship'); }
   catch(e) { PLAYOFF_GAMES=[]; PLAYOFF_WARNING='The playoff archive could not be loaded. Please reload.'; }
 }
 function explorerTotals(options=EXPLORER) {
@@ -65,16 +65,20 @@ function initExplorer() {
   $('#compareB').value=DATA.owners.find(o=>o.ownerId!==$('#compareA').value).ownerId;
   $('#explorerFilters').onsubmit=e=>e.preventDefault();
   $('#explorerFilters').onchange=()=>{
-    EXPLORER.mode=$('#seasonPreset').value;EXPLORER.competition=$('#competition').value;
+    EXPLORER.mode=$('#seasonPreset').value;
+    const includePlayoffs = $('#includePlayoffs').checked;
+    $('#competitionLabel').hidden = !includePlayoffs;
+    if (!includePlayoffs) $('#competition').value = 'combined';
+    EXPLORER.competition = includePlayoffs ? $('#competition').value : 'regular';
     EXPLORER.from=+$('#fromYear').value;EXPLORER.to=EXPLORER.mode==='single'?EXPLORER.from:+$('#toYear').value;
     if(EXPLORER.from>EXPLORER.to){EXPLORER.to=EXPLORER.from;$('#toYear').value=String(EXPLORER.to);}
     $('#fromYearLabel').hidden=EXPLORER.mode==='all';$('#toYearLabel').hidden=EXPLORER.mode!=='range';
     EXPLORER.sort=$('#standingsSort').value;EXPLORER.direction=EXPLORER.sort==='name'?1:-1;refreshExplorer();
   };
-  $('#resetExplorer').onclick=()=>{EXPLORER.mode='all';EXPLORER.competition='regular';EXPLORER.sort='pct';EXPLORER.direction=-1;$('#seasonPreset').value='all';$('#competition').value='regular';$('#standingsSort').value='pct';$('#fromYearLabel').hidden=true;$('#toYearLabel').hidden=true;refreshExplorer();};
+  $('#resetExplorer').onclick=()=>{EXPLORER.mode='all';EXPLORER.competition='regular';EXPLORER.sort='pct';EXPLORER.direction=-1;$('#seasonPreset').value='all';$('#includePlayoffs').checked=false;$('#competitionLabel').hidden=true;$('#competition').value='combined';$('#standingsSort').value='pct';$('#fromYearLabel').hidden=true;$('#toYearLabel').hidden=true;refreshExplorer();};
   for(const id of ['compareA','compareB']) $('#'+id).onchange=()=>{if($('#compareA').value===$('#compareB').value){const other=id==='compareA'?'compareB':'compareA';$('#'+other).value=DATA.owners.find(o=>o.ownerId!==$('#'+id).value).ownerId;}renderComparison();};
   if(typeof favoriteOwnerId==='function' && favoriteOwnerId()) $('#h2hOwner').value=favoriteOwnerId();
-  refreshExplorer();
+  $('#explorerFilters').onchange();
 }
 function refreshExplorer() {renderAllTime();renderHeadToHead();renderGridHistory();renderComparison();}
 function renderComparison() {

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261107-photos">
+<link rel="stylesheet" href="styles.css?v=20261221-winners">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
 </head>
 <body>
@@ -89,7 +89,11 @@
       <label>Seasons<select aria-label="Seasons" id="seasonPreset"><option value="all">All-time</option><option value="single">One season</option><option value="range">Year range</option></select></label>
       <label id="fromYearLabel" hidden>From<select aria-label="From" id="fromYear"></select></label>
       <label id="toYearLabel" hidden>To<select aria-label="To" id="toYear"></select></label>
-      <label>Competition<select aria-label="Competition" id="competition"><option value="regular">Regular season</option><option value="playoffs">Playoffs</option><option value="combined">Regular season + playoffs</option></select></label>
+      <label class="playoff-toggle"><input type="checkbox" id="includePlayoffs"> Include playoff records</label>
+      <label id="competitionLabel" hidden>Games shown<select id="competition">
+        <option value="combined">Regular season + playoffs</option>
+        <option value="playoffs">Playoffs only</option>
+      </select></label>
       <label>Rank standings by<select aria-label="Rank standings by" id="standingsSort"><option value="pct">Win percentage</option><option value="gp">Games played</option><option value="w">Wins</option><option value="pf">Points scored</option><option value="titles">Titles</option><option value="berths">Playoff appearances</option><option value="l">Losses</option><option value="t">Ties</option><option value="pa">Points allowed</option><option value="seasons">Seasons played</option><option value="name">Owner name</option></select></label>
       <button type="button" id="resetExplorer" class="quiet-btn">Reset filters</button>
     </form>
@@ -99,7 +103,7 @@
     <h3 class="sub" id="headtohead">Head-to-Head Records</h3>
     <p class="lede" id="h2hCoverage" role="status">Loading verified matchup history…</p>
     <p class="tiny">Source: <a href="https://fantasy.espn.com/football/league?leagueId=436050287" target="_blank" rel="noopener">ESPN league 436050287</a>.</p>
-    <p class="tiny">Each cell shows the row owner's W–L–T against the column owner for your filters. Playoffs include championship-bracket and third-place series; consolation games are excluded. Multiweek series count once.</p>
+    <p class="tiny">Each cell shows the row owner's W–L–T against the column owner for your filters. Only semifinals and the championship count toward playoff records. Multiweek series count once.</p>
 
     <div id="h2hMatrix" class="loading">Calculating matchups…</div>
     <div class="h2h-controls">
@@ -205,7 +209,7 @@
   <p class="tiny">This is a living document. Personalize the site in My view. Add league stories at the Commissioner’s desk. Standings and records come from ESPN.</p>
 </footer>
 
-<script src="explorer.js?v=20261221-berths"></script>
+<script src="explorer.js?v=20261221-winners"></script>
 <script src="preferences.js?v=20261107-photos"></script>
 <script src="editor.js?v=20261107-photos"></script>
 <script src="app.js?v=20261221-berths"></script>

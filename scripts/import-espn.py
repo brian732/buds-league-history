@@ -29,7 +29,8 @@ for raw in raws:
   o=owners.get(t['owners'][0],{'ownerId':None,'name':'Former owner','team':None});r=t['record']['overall']
   teams.append(dict(teamId=t['id'],team=team_name(t),ownerId=o['ownerId'],ownerName=o['name'],canonicalTeam=o['team'],w=r['wins'],l=r['losses'],t=r['ties'],pf=round(r['pointsFor'],2),pa=round(r['pointsAgainst'],2),finalRank=t.get('rankCalculatedFinal'),playoffSeed=t.get('playoffSeed')))
  by_id={t['teamId']:t for t in teams}; games=[]
- for g in raw['schedule']:
+ semifinal_winners=set()
+ for g in sorted(raw['schedule'],key=lambda game:game['matchupPeriodId']):
   if not g.get('home') or not g.get('away') or g['winner'] not in ['HOME','AWAY','TIE']:continue
   a=by_id[g['home']['teamId']];b=by_id[g['away']['teamId']]
   win=a['ownerId'] if g['winner']=='HOME' else b['ownerId'] if g['winner']=='AWAY' else None
@@ -42,10 +43,15 @@ for raw in raws:
   if g['matchupPeriodId']<=reg:
    games.append(dict(id=g['id'],week=g['matchupPeriodId'],homeTeamId=a['teamId'],awayTeamId=b['teamId'],hp=hp,ap=ap,winner=win,winnerSide=g['winner']))
    matchups.append(dict(year=year,week=min(weeks),a=a['ownerId'],b=b['ownerId'],ap=hp,bp=ap,winner=win))
-  elif a['playoffSeed']<=qualify and b['playoffSeed']<=qualify:
-   # A championship-bracket pairing needs both qualified teams; consolation is excluded.
-   last=g['matchupPeriodId']==max(map(int,periods))
-   stage='Championship' if last and {a['finalRank'],b['finalRank']}=={1,2} else 'Third place' if last and {a['finalRank'],b['finalRank']}=={3,4} else 'Semifinal' if qualify==4 else 'Playoff'
+  elif 0 < (a['playoffSeed'] or 0) <= qualify and 0 < (b['playoffSeed'] or 0) <= qualify:
+   if g['matchupPeriodId']==reg+1:
+    stage='Semifinal'
+    assert g['winner'] in ('HOME','AWAY'),(year,'missing advancing team')
+    semifinal_winners.add(g[g['winner'].lower()]['teamId'])
+   elif {a['teamId'],b['teamId']}==semifinal_winners and len(semifinal_winners)==2:
+    stage='Championship'
+   else:
+    continue
    playoffs.append(dict(year=year,week=min(weeks),endWeek=max(weeks),a=a['ownerId'],b=b['ownerId'],ap=hp,bp=ap,winner=win,stage=stage,source='espn'))
  for t in teams:
   rows=[g for g in games if t['teamId'] in [g['homeTeamId'],g['awayTeamId']]]
@@ -61,7 +67,7 @@ for raw in raws:
  s=dict(year=year,platform='ESPN',espnLeagueId='436050287',inProgress=not complete,verified=True,playoffTeams=qualify,standings=standing,awards=[],recap='')
  if complete:
   for rank,key in [(1,'champion'),(2,'runnerUp'),(3,'third'),(4,'fourth'),(len(teams),'dfl')]:s[key]=next(t['canonicalTeam'] for t in teams if t['finalRank']==rank)
-  assert len([g for g in playoffs if g['year']==year])==4,(year,'bracket series count')
+  assert len([g for g in playoffs if g['year']==year])==3,(year,'bracket series count')
  if completed==reg and raw['status']['currentMatchupPeriod']>reg:
   seeded=[t for t in teams if t['playoffSeed'] and 0<t['playoffSeed']<=qualify]
   assert len(seeded)==qualify,(year,'incomplete playoff field')
@@ -90,7 +96,7 @@ non_ties=[g for g in matchups if g['ap']!=g['bp'] and g['winner'] in by_owner];c
 finished=[(s,t) for s in seasons if not s['inProgress'] for t in s['standings'] if t['ownerId']];s,t=max(finished,key=lambda st:st[1]['pf']);record('Most regular-season points',f"{t['pf']:.2f}",t['ownerName'],str(s['year']))
 s,t=max(finished,key=lambda st:(st[1]['w'],st[1]['pf']));record('Most regular-season wins',str(t['w']),t['ownerName'],str(s['year']))
 scoring={'summary':'Full PPR · 4-point passing touchdowns. Settings imported from ESPN for 2026.','groups':[{'name':'Passing','lines':['0.04 points per passing yard','4 points per passing touchdown','−2 points per interception','2 points per two-point conversion']},{'name':'Rushing & receiving','lines':['1 point per reception','0.1 points per rushing or receiving yard','6 points per rushing or receiving touchdown','2 points per two-point conversion','−2 points per lost fumble']},{'name':'Lineup','lines':['1 QB · 2 RB · 2 WR · 1 TE','1 RB/WR/TE flex · 1 D/ST · 1 K','7 bench spots · 1 injured reserve spot']}]}
-rules={'scoring':scoring,'draft':['Snake draft; 90 seconds per pick.','No keepers configured in ESPN.'],'trades':['No season trade limit.','48-hour trade review; 4 veto votes required.'],'waivers':['Traditional waivers with a 24-hour waiver period.','No season acquisition limit.'],'playoffs':['Top 4 teams qualify after 13 regular-season matchups.','Two-week semifinals (Weeks 14–15) and finals (Weeks 16–17).','Head-to-head playoff records include the championship bracket and third-place series; consolation games are excluded.'],'misc':['Entry fees, payouts, punishments and commissioner history have not yet been supplied.']}
+rules={'scoring':scoring,'draft':['Snake draft; 90 seconds per pick.','No keepers configured in ESPN.'],'trades':['No season trade limit.','48-hour trade review; 4 veto votes required.'],'waivers':['Traditional waivers with a 24-hour waiver period.','No season acquisition limit.'],'playoffs':['Top 4 teams qualify after 13 regular-season matchups.','Two-week semifinals (Weeks 14–15) and finals (Weeks 16–17).','Only semifinals and the championship count toward playoff records. Each series counts once.'],'misc':['Entry fees, payouts, punishments and commissioner history have not yet been supplied.']}
 config=dict(old,league=league,owners=sorted(owners.values(),key=lambda o:(not o['active'],o['name'])),seasons=seasons,recordBook=records,rules=rules)
 config['_README']='League-specific ESPN archive. Written profiles and stories are editable at the Commissioner’s desk. No ESPN credentials are stored.'
 for filename,value in [('league.json',config),('espn-history.json',dict(leagueId='436050287',updatedAt=now,seasons=archives)),('playoffs.json',dict(updatedAt=now,games=playoffs))]:(ROOT/'data'/filename).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')

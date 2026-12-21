@@ -7,7 +7,7 @@ context.config=data;context.archive=archive;context.post=post;
 (async()=>{
  await vm.runInContext('DATA=config;ESPN_HISTORY=archive;OWNER_BY_ID=Object.fromEntries(DATA.owners.map(o=>[o.ownerId,o]));buildEspnSeasons();loadHeadToHead()',context);
  vm.runInContext('PLAYOFF_GAMES=post.games',context);
- assert.equal(vm.runInContext('HEAD_TO_HEAD.length',context),377);assert.equal(post.games.length,20);
+ assert.equal(vm.runInContext('HEAD_TO_HEAD.length',context),377);assert.equal(post.games.length,15);
  for(const competition of ['regular','playoffs','combined'])for(const from of [2021,2022,2026]){
   context.from=from;context.competition=competition;
   vm.runInContext("EXPLORER={mode:'range',from,to:2026,competition,sort:'w',direction:-1}",context);
@@ -41,10 +41,17 @@ context.config=data;context.archive=archive;context.post=post;
  assert.equal(totals.reduce((n,r)=>n+r.w,0),385);assert.equal(totals.reduce((n,r)=>n+r.l,0),382);
  assert.equal(vm.runInContext('H2H_COVERAGE.reduce((n,r)=>n+r.excluded,0)',context),13);
  for(const g of post.games){assert(g.endWeek>g.week);const s=archive.seasons.find(s=>s.year===g.year);assert([g.a,g.b].every(id=>s.teams.find(t=>t.ownerId===id).playoffSeed<=4));}
+ for(const season of data.seasons.filter(s=>!s.inProgress)){
+  const games=post.games.filter(g=>g.year===season.year);
+  const semis=games.filter(g=>g.stage==='Semifinal');
+  const finals=games.filter(g=>g.stage==='Championship');
+  assert.equal(semis.length,2);assert.equal(finals.length,1);
+  assert.deepEqual(new Set([finals[0].a,finals[0].b]),new Set(semis.map(g=>g.winner)));
+ }
  // A tab that previously visited the original league must not reuse its cached fixtures.
  const oldLeagueCache=new Map([['v2:data/playoffs.json',JSON.stringify({at:Date.now(),data:{games:[{source:'other league'}]}})]]);
  context.sessionStorage={getItem:key=>oldLeagueCache.get(key)||null,setItem:(key,value)=>oldLeagueCache.set(key,value)};
- const fetched=await vm.runInContext('getJSON("data/playoffs.json")',context);assert.equal(fetched.games.length,20);
+ const fetched=await vm.runInContext('getJSON("data/playoffs.json")',context);assert.equal(fetched.games.length,15);
  assert([...oldLeagueCache.keys()].some(key=>key.startsWith('espn-436050287:')));
- console.log('History passed: 390 overall games, 377 listed-owner H2H games, 20 playoff series; excluded 2021 owner reconciled; Jacob GP=65, nine others GP=78; all filters and zero-title rows');
+ console.log('History passed: 390 overall games, 377 listed-owner H2H games, 15 playoff series; excluded 2021 owner reconciled; Jacob GP=65, nine others GP=78; all filters and zero-title rows');
 })().catch(e=>{console.error(e);process.exitCode=1});

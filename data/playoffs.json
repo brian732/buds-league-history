@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-08T03:58:27.874792+00:00",
+  "updatedAt": "2026-12-21T16:05:12.471728+00:00",
   "games": [
     {
       "year": 2021,
@@ -35,18 +35,6 @@
       "bp": 24360,
       "winner": "{EB39C39D-59CD-4334-B9C3-9D59CDE33465}",
       "stage": "Championship",
-      "source": "espn"
-    },
-    {
-      "year": 2021,
-      "week": 16,
-      "endWeek": 17,
-      "a": "{138B1A7D-822F-475A-B03F-197567248F5F}",
-      "b": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
-      "ap": 20696,
-      "bp": 26982,
-      "winner": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
-      "stage": "Third place",
       "source": "espn"
     },
     {
@@ -86,18 +74,6 @@
       "source": "espn"
     },
     {
-      "year": 2022,
-      "week": 16,
-      "endWeek": 17,
-      "a": "{EB39C39D-59CD-4334-B9C3-9D59CDE33465}",
-      "b": "{926A17CF-54A5-4113-AA17-CF54A5D113CB}",
-      "ap": 21036,
-      "bp": 26206,
-      "winner": "{926A17CF-54A5-4113-AA17-CF54A5D113CB}",
-      "stage": "Third place",
-      "source": "espn"
-    },
-    {
       "year": 2023,
       "week": 14,
       "endWeek": 15,
@@ -131,18 +107,6 @@
       "bp": 23610,
       "winner": "{EB39C39D-59CD-4334-B9C3-9D59CDE33465}",
       "stage": "Championship",
-      "source": "espn"
-    },
-    {
-      "year": 2023,
-      "week": 16,
-      "endWeek": 17,
-      "a": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
-      "b": "{8E8CEA4F-CA85-4B32-9240-A31AFBD4F275}",
-      "ap": 18502,
-      "bp": 21120,
-      "winner": "{8E8CEA4F-CA85-4B32-9240-A31AFBD4F275}",
-      "stage": "Third place",
       "source": "espn"
     },
     {
@@ -182,18 +146,6 @@
       "source": "espn"
     },
     {
-      "year": 2024,
-      "week": 16,
-      "endWeek": 17,
-      "a": "{8E8CEA4F-CA85-4B32-9240-A31AFBD4F275}",
-      "b": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
-      "ap": 31254,
-      "bp": 27560,
-      "winner": "{8E8CEA4F-CA85-4B32-9240-A31AFBD4F275}",
-      "stage": "Third place",
-      "source": "espn"
-    },
-    {
       "year": 2025,
       "week": 14,
       "endWeek": 15,
@@ -227,18 +179,6 @@
       "bp": 19652,
       "winner": "{EC97752B-46D5-459D-BC28-2DF7AA5D6C6E}",
       "stage": "Championship",
-      "source": "espn"
-    },
-    {
-      "year": 2025,
-      "week": 16,
-      "endWeek": 17,
-      "a": "{9424940F-6CFD-4E01-A494-0F6CFDBE01D7}",
-      "b": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
-      "ap": 15640,
-      "bp": 27114,
-      "winner": "{089F0408-0D28-4CDC-BC7A-C37001B61055}",
-      "stage": "Third place",
       "source": "espn"
     }
   ]

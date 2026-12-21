@@ -450,3 +450,6 @@ body.vault-is-open{overflow:hidden}
 .vault-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:650px){.vault-teaser{margin:2rem 20px 0;padding:1.6rem;gap:1.5rem;flex-direction:column;align-items:flex-start}.vault-teaser-photos{margin:.5rem auto 0}.vault-teaser h2{font-size:2.3rem}.vault-shell{padding:1.1rem}.vault-photo-stage{height:42svh}.vault-heading h2{font-size:2.2rem}.vault-controls{gap:.3rem}.vault-controls>.quiet-btn{padding:.55rem .65rem}.vault-shuffle{font-size:.7rem}.vault-dialog{width:calc(100% - 20px);max-height:calc(100svh - 20px)}}
 @media(max-width:430px){.mast-id{gap:.5rem}.mast-id h1{font-size:1.65rem}.mast-actions{gap:.35rem}.vault-launch{padding:.5rem .6rem;font-size:.65rem}.mast-id .crest{width:36px;height:36px;font-size:1.3rem}.vault-controls>.quiet-btn span{display:none}}
+
+.explorer-bar label.playoff-toggle {display:flex;flex:0 0 auto;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.explorer-bar #includePlayoffs {width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--gold)}
